@@ -127,10 +127,99 @@ td{font-family:var(--font-num)} td:first-child{font-family:var(--font-ui)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .zones{display:grid;gap:6px}
-.zone{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 10px;border-radius:8px;background:var(--panel-2);border-left:3px solid var(--line);font-size:13px}
-.zone.res{border-left-color:var(--bad)} .zone.sup{border-left-color:var(--good)} .zone.liq{border-left-color:var(--accent)} .zone.gamma{border-left-color:#7d6be0}
-.zone b{font-family:var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.zone span{color:var(--muted)} .zone p{grid-column:1/-1;margin:0}
+.z-headrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.zone{border-radius:10px;background:var(--panel-2);border-left:4px solid var(--line);font-size:13px;min-width:0}
+.zone.res{border-left-color:var(--bad)} .zone.sup{border-left-color:var(--good)} .zone.liq{border-left-color:var(--accent)} .zone.gamma{border-left-color:#7d6be0} .zone.fvg{border-left-color:var(--muted)}
+.zone.here{box-shadow:0 0 0 1px var(--ink) inset}
+.zone>summary{list-style:none;cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.zone>summary::-webkit-details-marker{display:none}
+.z-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.z-rng{font-family:var(--font-num);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.z-kind{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.zone.res .z-kind{color:var(--bad)} .zone.sup .z-kind{color:var(--good)} .zone.liq .z-kind{color:var(--accent)} .zone.gamma .z-kind{color:#7d6be0} .zone.fvg .z-kind{color:var(--muted)}
+.z-label{font-weight:600}
+.z-side{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.z-dist{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.z-cnt{font-weight:600}
+.z-chev{display:inline-block;transition:transform .15s}
+.zone[open] .z-chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.z-chev{transition:none}}
+.z-list{list-style:none;margin:0;padding:0 12px 8px}
+.z-list li{display:grid;grid-template-columns:30px 54px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.z-list li.t3 .z-why{font-weight:700} .z-list li.t1{opacity:.72}
+.imp{font-size:9px;letter-spacing:1px;color:var(--accent);white-space:nowrap}
+.imp i{font-style:normal;color:var(--line)}
+.z-crit{margin:-6px 0 0;font-size:12px;color:var(--muted)}
+/* summary sections */
+.sum{display:grid;gap:6px}
+.sum-sec{background:var(--panel-2);border-radius:10px}
+.sum-sec>summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.sum-sec>summary::-webkit-details-marker{display:none}
+.sum-sec>summary .z-chev{color:var(--muted);font-weight:400}
+.sum-sec[open] .z-chev{transform:rotate(90deg)}
+.sum-in{padding:0 12px 10px;display:grid;gap:8px;font-size:13.5px}
+.sum-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sum-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.sum-list li:first-child{border-top:0}
+.sum-list li.concl{font-weight:600}
+.sum-list li .tf{text-align:center;margin:0}
+.sum-h{display:grid;gap:6px;min-width:0}
+.sum-take{display:flex;flex-wrap:wrap;gap:5px;font-weight:500}
+.tk{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-family:var(--font-ui);font-weight:600;font-variant-numeric:tabular-nums}
+.tk small{font-family:var(--font-ui);font-size:11px;color:var(--muted);font-weight:600}
+.tk.up{border-color:var(--bad);color:var(--bad)} .tk.dn{border-color:var(--good);color:var(--good)} .tk.near{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)} .tk.flat{color:var(--muted)}
+.sum-guide{margin:0;font-size:12.5px;color:var(--muted);background:var(--panel);border-radius:8px;padding:8px 10px;line-height:1.6}
+.sum-guide b{color:var(--ink)}
+.tfs{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;font-size:13px;background:var(--panel);border-radius:8px;padding:8px 10px}
+.tfs-h{font-size:11px;color:var(--muted);font-weight:600}
+.tfs .tf{text-align:center;margin:0}
+.tfs .neg,.nm.neg{color:var(--bad)} .tfs .pos,.nm.pos{color:var(--good)}
+.tk.bear{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)} .tk.bull{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.rsi-word{font-family:var(--font-ui);font-size:11px;font-weight:700;margin-left:5px}
+.concl-box{margin:0;font-weight:600;font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--panel);border-radius:0 8px 8px 0}
+.opt-t{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 14px;align-items:baseline;font-size:13px;background:var(--panel);border-radius:8px;padding:8px 10px}
+.opt-t .nm{text-align:right}
+.opt-n{display:grid;min-width:0} .opt-n small{font-size:11px;color:var(--muted)}
+.gbars{display:grid;gap:4px;background:var(--panel);border-radius:8px;padding:8px 10px}
+.gbar{display:grid;grid-template-columns:auto minmax(60px,1fr) 64px;gap:4px 10px;align-items:center;font-size:13px}
+.gbar small{font-size:11px;color:var(--muted);font-weight:400}
+.gbar .goi{grid-column:1/-1;margin-top:-3px}
+.gbar>.nm:nth-of-type(3){text-align:right}
+.gtrack{height:8px;background:var(--panel-2);border-radius:4px;overflow:hidden}
+.gtrack i{display:block;height:100%;border-radius:4px} .gtrack i.pos{background:var(--good)} .gtrack i.neg{background:var(--bad)}
+.more{border-top:1px solid var(--line);padding-top:4px}
+.more>summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:600;padding:4px 0}
+.sum-list li .tf.lead{background:transparent;color:var(--muted)}
+.cl{display:grid;gap:5px;min-width:0;line-height:1.9}
+.cl>div{min-width:0;overflow-wrap:anywhere}
+.cl .pchip{padding:1px 7px;margin:0 1px;vertical-align:1px}
+.nm{font-family:var(--font-num);font-weight:600;font-variant-numeric:tabular-nums}
+.tm{font-family:var(--font-num);font-weight:700;color:var(--accent)}
+.pchip.rsi.os{border-color:var(--good);background:var(--good-soft)} .pchip.rsi.ob{border-color:var(--bad);background:var(--bad-soft)}
+.pchip .rsi-tag{font-weight:700;color:var(--ink)}
+.pchip.node small.neg{color:var(--bad);font-family:var(--font-num)} .pchip.node small.pos{color:var(--good);font-family:var(--font-num)}
+.sum-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.sum-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid;margin-right:4px;vertical-align:-1px}
+.fib{display:grid;gap:6px}
+.fib-head{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{display:inline-flex;align-items:baseline;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-family:var(--font-num);font-size:13px;font-variant-numeric:tabular-nums}
+.pchip small{font-size:11px;color:var(--muted);font-family:var(--font-ui)}
+.pchip.up{border-color:var(--bad)} .pchip.dn{border-color:var(--good)}
+.pchip.near{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.fvg-g{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start}
+.fvg-g>b{font-size:12px;padding-top:4px} .fvg-g>b.dn{color:var(--bad)} .fvg-g>b.up{color:var(--good)}
+.cat{font-size:11px;font-weight:600;padding:2px 0;border-radius:4px;text-align:center;background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.cat.c-opt{color:#7d6be0;border-color:#7d6be0} .cat.c-hl{color:var(--accent);border-color:var(--accent)}
+.z-why{min-width:0;overflow-wrap:anywhere}
+.tf{font-family:var(--font-num);font-size:11px;font-weight:600;color:var(--ink);background:var(--panel);border-radius:4px;padding:1px 5px;margin-right:5px}
+.z-px{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:500;text-align:right;white-space:nowrap}
+.liq-tag{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--accent);margin-left:4px}
+.now-line{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;font-family:var(--font-num);color:var(--ink);padding:2px 0}
+.now-line::before,.now-line::after{content:"";flex:1;border-top:1px dashed var(--ink);opacity:.5}
+.sc-why{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.sc-why li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:baseline;color:var(--muted)}
+.sc-why li b{font-size:11px;font-weight:700;color:var(--ink);background:var(--panel-2);border-radius:4px;text-align:center;padding:1px 0}
 .scen{display:grid;gap:8px}
 .sc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:14px}
 .sc.long{border-left:3px solid var(--good)} .sc.short{border-left:3px solid var(--bad)} .sc.wait{border-left:3px solid var(--muted)}
@@ -222,6 +311,261 @@ function normAn(d){if(!d||!Array.isArray(d.items))return d;d.items=d.items.filte
   zones:(Array.isArray(it.zones)?it.zones:[]).map(z=>{const a=num(z.lo),b=num(z.hi)??a;return{...z,lo:Math.min(a??b,b),hi:Math.max(a??b,b)}}).filter(z=>z.lo!=null&&isFinite(z.lo)),
   scenarios:(Array.isArray(it.scenarios)?it.scenarios:[]).map(p=>({...p,entry:num(p.entry),sl:num(p.sl),tp:Array.isArray(p.tp)?p.tp.map(num):[],path:Array.isArray(p.path)?p.path.map(num).filter(v=>v!=null):[]}))}));return d}
 
+// zone reasons arrive as one " · "-joined string; split each piece into category · timeframe · label · price
+const ZCAT=[['옵션','c-opt',/노드|감마|플립|맥스페인|콜월|풋월/],['FVG','',/FVG/],['거래량','',/POC|VAH|VAL|가치 영역/],['피보','',/되돌림|반등 0\.|(^|\s)0\.\d+(\s|$)/],['EMA','',/EMA/],['볼린저','',/볼린저/],['고·저점','c-hl',/고점|저점|종가|시가/]];
+const PXN='\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+\\.\\d+|\\d{3,}';
+const PXR=new RegExp(`(?<![\\w.,/])(${PXN})(?:\\s*~\\s*(${PXN}))?`,'g');
+function parseWhy(t,ref){
+  let m,hit=null;PXR.lastIndex=0;
+  while((m=PXR.exec(t))){const a=num(m[1]);if(a!=null&&(ref==null||(a>ref*.5&&a<ref*2))){hit=m;break}}
+  let label=t,lo=null,hi=null;
+  if(hit){lo=num(hit[1]);hi=hit[2]?num(hit[2]):lo;label=t.slice(0,hit.index)+' '+t.slice(hit.index+hit[0].length)}
+  const liq=/\(\$\$\$\)/.test(label);label=label.replace(/\(\$\$\$\)/g,'').replace(/\s+/g,' ').trim();
+  let tf=null;const mt=label.match(/^(1m|3m|5m|15m|30m|1h|2h|4h|일봉|주봉|월봉)\s+/);if(mt){tf=mt[1];label=label.slice(mt[0].length)}
+  const c=ZCAT.find(([,,r])=>r.test(t))||['기타',''];
+  return{cat:c[0],ccls:c[1],tf,label,lo,hi,liq,raw:t}
+}
+// a bare price piece ("3,710.8~3,721.1") continues the previous reason's name
+function parseWhyList(s,ref){let prev=null;return String(s||'').split(/\s+·\s+/).map(x=>x.trim()).filter(Boolean).map(x=>{const p=parseWhy(x,ref);
+  if(!p.label){if(prev&&p.lo!=null)Object.assign(p,{cat:prev.cat,ccls:prev.ccls,tf:prev.tf,label:prev.label});else p.label=p.raw}prev=p;return p})}
+function renderZones(zs,P,dg){
+  const rel=z=>P==null?'na':z.lo>P?'above':z.hi<P?'below':'in';
+  const lastAbove=zs.map(rel).lastIndexOf('above'),firstBelow=zs.map(rel).indexOf('below');
+  const items=[];let dividerDone=zs.some(z=>rel(z)==='in')||P==null;
+  zs.forEach((z,i)=>{
+    const r=rel(z);
+    if(!dividerDone&&r==='below'){items.push(h('div',{class:'now-line',role:'separator',text:'현재가 '+fmt(P,dg)}));dividerDone=true}
+    const parts=parseWhyList(z.why,P).map(p=>({...p,score:impScore(p)})).sort((a,b)=>b.score-a.score||(b.hi??-Infinity)-(a.hi??-Infinity));
+    const dist=r==='above'?'▲ '+fmt(z.lo-P,dg)+' 위':r==='below'?'▼ '+fmt(P-z.hi,dg)+' 아래':r==='in'?'● 현재가 위치':'';
+    const open=r==='in'||i===lastAbove||i===firstBelow;
+    items.push(h('details',{class:'zone '+(z.kind||'')+(r==='in'?' here':''),open:open||null},
+      h('summary',null,
+        h('div',{class:'z-main'},h('span',{class:'z-rng',text:z.lo===z.hi?fmtL(z.lo):fmtL(z.lo)+'–'+fmtL(z.hi)}),h('span',{class:'z-kind',text:ZK[z.kind]||'구간'}),z.label?h('span',{class:'z-label',text:z.label}):null),
+        h('div',{class:'z-side'},dist?h('span',{class:'z-dist',text:dist}):null,parts.length?h('span',{class:'z-cnt',text:'근거 '+parts.length}):null,parts.length?h('span',{class:'z-chev','aria-hidden':'true',text:'›'}):null)),
+      parts.length?h('ul',{class:'z-list'},...parts.map(p=>{const t=impTier(p.score);return h('li',{class:'t'+t},
+        h('span',{class:'imp',title:['','보조','주요','핵심'][t]+' 근거','aria-label':['','보조','주요','핵심'][t]},'●'.repeat(t),h('i',{text:'●'.repeat(3-t)})),
+        h('span',{class:'cat '+p.ccls,text:p.cat}),
+        h('span',{class:'z-why'},p.tf?h('span',{class:'tf',text:p.tf}):null,p.label),
+        h('span',{class:'z-px'},p.lo==null?'':p.lo===p.hi?fmt(p.lo,dg):fmt(p.lo,dg)+'~'+fmt(p.hi,dg),p.liq?h('span',{class:'liq-tag',title:'유동성(손절 물량) 자리',text:'$$$'}):null))})):null));
+  });
+  if(!dividerDone)items.push(h('div',{class:'now-line',role:'separator',text:'현재가 '+fmt(P,dg)}));
+  const box=h('div',{class:'zones'},...items);
+  const btn=h('button',{type:'button',class:'btn small',text:'모두 펼치기',onclick:()=>{const ds=[...box.querySelectorAll('details')];const all=ds.every(d=>d.open);ds.forEach(d=>d.open=!all);btn.textContent=all?'모두 펼치기':'모두 접기'}});
+  return[h('div',{class:'z-headrow'},h('h3',{text:'핵심 구간과 근거 (위에서 아래로)'}),btn),
+    h('p',{class:'z-crit',text:'근거는 중요도순 ●●● 핵심 · ●● 주요 · ● 보조 — 상위 타임프레임, 손절 물량($$$), 완료 세션·네이키드 POC, 피보 0.618·0.5, 옵션 플립을 우선해요.'}),box];
+}
+// importance = what kind of level it is + how high the timeframe is
+const TFW={'월봉':5,'주봉':4.5,'일봉':4,'4h':3,'2h':2.5,'1h':2,'30m':1.5,'15m':1,'5m':.5,'3m':.3,'1m':.2};
+function impScore(p){
+  const L=p.label||'',t=p.raw||L;let b=1;
+  switch(p.cat){
+    case '옵션':b=/플립/.test(t)?5:/맥스페인/.test(t)?4:/감마/.test(t)?4:3.5;break;
+    case '고·저점':b=p.liq?5:/24h|72h|오늘|전일|주간|\d+\/\d+/.test(t)?4:/종가|시가/.test(t)?3:3;break;
+    case '거래량':b=/네이키드/.test(t)?5:/진행/.test(t)?2:/POC/.test(t)?4:3.5;if(/네이키드/.test(t)&&/POC/.test(t))b=5;break;
+    case '피보':{const r=(t.match(/0\.\d+/)||[''])[0];b={'0.618':4,'0.5':3.5,'0.786':3.5,'0.382':3,'0.236':2}[r]??2.5;if(/72h|주간|일봉/.test(t))b+=.5;break}
+    case 'EMA':{const n=+(L.match(/EMA(\d+)/)||[0,0])[1];b=1.5+(n>=240?1.5:n>=120?1.2:n>=60?1:n>=20?.8:.3);break}
+    case '볼린저':b=/중단/.test(t)?1.5:2;break;
+    case 'FVG':b=/내부/.test(t)?1.5:/상단|하단/.test(t)?1.8:2;break;
+  }
+  if(p.liq&&p.cat!=='고·저점')b+=1;
+  return b+(TFW[p.tf]||0)*.6;
+}
+const impTier=s=>s>=4.4?3:s>=3.2?2:1;
+
+// summary: "제목: 내용" lines → collapsible sections with structure per kind
+function sentences(t){return String(t).split(/(?<=\.)\s+/).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean)}
+function renderSummary(text,P,dg,opt){
+  const lines=String(text).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const secs=lines.map(l=>{const m=l.match(/^([^:：\d][^:：]{0,15})[:：]\s*(.*)$/);return m?{title:m[1].trim(),body:m[2]}:{title:/^\d[\d,.]*\([+−-]?\d/.test(l)?'옵션 노드':'',body:l}});
+  if(opt){const i=secs.findIndex(s=>/^옵션/.test(s.title));const sec={title:'옵션('+opt.doc.symbol+')',body:i>=0?secs[i].body:'',opt};
+    if(i>=0)secs[i]=sec;else{const j=secs.findIndex(s=>/^일정/.test(s.title));secs.splice(j>=0?j:secs.length,0,sec)}}
+  const near=v=>P!=null&&Math.abs(v-P)<=Math.abs(P)*.003;
+  const out=secs.map((s,i)=>{
+    let inner;
+    if(/^피보/.test(s.title))inner=fibBlock(s.body,P,dg,near);
+    else if(/^FVG/.test(s.title))inner=fvgBlock(s.body);
+    else if(s.opt)inner=optBlock(s.opt,P,dg,s.body);
+    else if(/^옵션/.test(s.title))inner=nodeBlock(s.body,P,dg);
+    if(!inner)inner=sentList(s.body,/^큰 그림/.test(s.title),P,dg);
+    if(!s.title)return h('div',{class:'sum-in'},inner);
+    let tk=null;try{tk=s.opt?optTake(s.opt,P,dg):takeFor(s.title,s.body,P,dg)}catch(e){}
+    // 큰 그림: table + conclusion up front, the full sentences folded below
+    if(/^큰 그림/.test(s.title)&&tk&&tk.extra){const ss=sentences(s.body),lastS=ss.at(-1);const c=lastS&&!TFRE.test(lastS)?lastS:null;
+      inner=h('div',{style:'display:grid;gap:8px'},c?h('p',{class:'concl-box'},h('small',{class:'tf',style:'margin-right:6px',text:'결론'}),...rich(c,P,dg)):null,
+        h('details',{class:'more'},h('summary',{text:'세부 내용 보기'}),inner))}
+    return h('details',{class:'sum-sec',open:i===0||null},
+      h('summary',null,h('div',{class:'sum-h'},h('span',{text:s.title}),tk&&tk.take?h('span',{class:'sum-take'},...tk.take):null),h('span',{class:'z-chev','aria-hidden':'true',text:'›'})),
+      h('div',{class:'sum-in'},tk&&tk.guide?h('p',{class:'sum-guide'},h('b',{text:'확인할 것 '}),tk.guide):null,tk&&tk.extra?tk.extra:null,inner));
+  });
+  const lg=h('div',{class:'sum-legend'},h('span',null,h('i',{style:'border-color:var(--bad)'}),'현재가 위 (저항 쪽)'),h('span',null,h('i',{style:'border-color:var(--good)'}),'현재가 아래 (지지 쪽)'),h('span',null,h('i',{style:'border-color:var(--accent);background:var(--accent-soft)'}),'현재가 근처'));
+  return h('div',{class:'sum'},lg,...out);
+}
+// inline tokens inside summary sentences → chips (indicator vs current price, VP levels, bands, RSI, prices, times)
+const NUMP='\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?';
+const RT=new RegExp([
+  `(?<ind>(?:(?:일봉|4h|1h|15m) )?(?:EMA\\d+(?:·\\d+)?|볼린저 (?:상단|중단|하단)))\\s?\\((?<indv>${NUMP}(?:·${NUMP})?)\\)`,
+  `(?<vp>네이키드 POC|POC|VAH|VAL)\\s+(?<vpv>${NUMP})`,
+  `볼린저\\s+(?<bb1>${NUMP})~(?<bb2>${NUMP})`,
+  `RSI6\\s+(?<rsi>\\d+(?:\\.\\d+)?)(?:\\(직전\\s+(?<rsip>\\d+(?:\\.\\d+)?)\\))?`,
+  `(?<![\\w.,/~])(?<px>\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d{3,}\\.\\d+)(?<liq>\\(\\$\\$\\$\\))?`,
+  `(?<tm>\\d{1,2}:\\d{2}\\s?KST)`
+].join('|'),'g');
+function rich(text,P,dg){
+  const out=[];let last=0,m;RT.lastIndex=0;
+  const side=v=>P==null||v==null?'':v>P?'up':'dn';
+  while((m=RT.exec(text))){
+    if(m.index>last){const t=text.slice(last,m.index);out.push(/^\s*·\s*$/.test(t)?' ':t)}
+    const g=m.groups;
+    if(g.ind){const v=g.indv.includes('·')?null:num(g.indv);out.push(h('span',{class:'pchip '+side(v),title:v==null?null:v>P?'현재가 위 (저항 쪽)':'현재가 아래 (지지 쪽)'},h('small',{text:g.ind}),g.indv))}
+    else if(g.vp){const v=num(g.vpv);out.push(h('span',{class:'pchip '+side(v)},h('small',{text:g.vp}),g.vpv))}
+    else if(g.bb1){out.push(h('span',{class:'pchip'},h('small',{text:'볼린저'}),g.bb1+' ~ '+g.bb2))}
+    else if(g.rsi){const r=+g.rsi,p=g.rsip!=null?+g.rsip:null;out.push(h('span',{class:'pchip rsi'+(r<=30?' os':r>=70?' ob':'')},h('small',{text:'RSI6'}),g.rsi,p!=null?h('small',{text:(r>p?'▲':r<p?'▼':'＝')+' '+g.rsip}):null,r<=30?h('small',{class:'rsi-tag',text:'과매도'}):r>=70?h('small',{class:'rsi-tag',text:'과매수'}):null))}
+    else if(g.px){out.push(h('b',{class:'nm',text:g.px}));if(g.liq)out.push(h('span',{class:'liq-tag',text:'$$$'}))}
+    else if(g.tm){out.push(h('b',{class:'tm',text:g.tm}))}
+    last=m.index+m[0].length;
+  }
+  if(last<text.length)out.push(text.slice(last));
+  return out;
+}
+// split a sentence into its comma clauses (commas inside parentheses stay)
+function clauses(x){const out=[];let d=0,s=0;for(let i=0;i<x.length;i++){const c=x[i];if(c==='('||c==='（')d++;else if(c===')'||c==='）')d=Math.max(0,d-1);else if(c===','&&d===0&&x[i+1]===' '){out.push(x.slice(s,i).trim());s=i+1}}out.push(x.slice(s).trim());return out.filter(Boolean)}
+const TFRE=/^(?:[\w=]+\s+환산\s+)?(월봉|주봉|일봉|4h|1h|15m|5m)(?:(?:은|는|이|가)\s+|\s+(?=EMA|볼린저|RSI))/;
+// options/<ETF>.json (GitHub Action, Yahoo chains) → levels converted to the traded symbol by price ratio
+const OPT_SYM={XAUUSD:'GLD',NAS100:'QQQ'};const optDocs={};
+function optFor(it){const s=OPT_SYM[it.symbol],d=s&&optDocs[s],P=num(it.price);if(!d||!P||!d.spot)return null;return{doc:d,r:P/d.spot}}
+function optLevels(o){const d=o.doc,L=[];
+  if(d.flip)L.push({k:'flip',name:'감마 플립',etf:d.flip,note:'위는 양감마(눌림·되돌림), 아래는 음감마(변동성 확대)'});
+  if(d.callWall)L.push({k:'call',name:'콜월',etf:d.callWall.strike,note:'콜 감마 최대 — 상단 저항·자석'});
+  if(d.putWall)L.push({k:'put',name:'풋월',etf:d.putWall.strike,note:'풋 감마 최대 — 하단 지지, 깨지면 가속'});
+  for(const m of d.maxPain||[])L.push({k:'mp',name:'맥스페인 '+m.expiration.slice(5).replace('-','/'),etf:m.strike,note:'만기 OI '+fmt(m.oi,0)});
+  return L.map(x=>({...x,px:x.etf*o.r}))}
+function optZones(o){const P=o.doc.spot*o.r;return optLevels(o).filter(x=>x.k!=='mp'&&Math.abs(x.px/P-1)<=.025).map(x=>({lo:x.px,hi:x.px,kind:'gamma',label:x.name.replace('감마 ','')}))}
+function optAge(d){const t=Date.parse(d.fetchedAt);if(!isFinite(t))return'';const hrs=(Date.now()-t)/36e5;return hrs<1?'방금':hrs<24?Math.round(hrs)+'시간 전':Math.round(hrs/24)+'일 전'}
+function optTake(o,P,dg){const d=o.doc,lv=optLevels(o),f=lv.find(x=>x.k==='flip'),c=lv.find(x=>x.k==='call'),p=lv.find(x=>x.k==='put');
+  return{guide:'딜러 헤지 때문에 가격이 끌리거나 막히는 자리. 양감마(플립 위)에선 움직임이 눌리고 콜월·풋월 사이 박스가 되기 쉽고, 음감마(플립 아래)에선 한 방향으로 가속되기 쉬워요. 콜월은 상단 저항, 풋월은 하단 지지로 보세요.',
+    take:[tkChip(d.regime==='positive'?'bull':'bear','순감마',(d.netGammaM>0?'+':'')+fmt(d.netGammaM,0)+'M '+(d.regime==='positive'?'양감마·박스':'음감마·변동성↑')),
+      f?tkChip(f.px>P?'up':'dn','플립',fmt(f.px,dg)+' ('+dPx(f.px,P,dg)+')'):null,
+      c?tkChip('up','콜월',fmt(c.px,dg)):null,p?tkChip('dn','풋월',fmt(p.px,dg)):null]}}
+function optBlock(o,P,dg,body){const d=o.doc,lv=optLevels(o);
+  const tbl=h('div',{class:'opt-t'},...['구분',d.symbol,'환산','현재가 대비'].map(t=>h('span',{class:'tfs-h',text:t})),
+    ...lv.flatMap(x=>[h('span',{class:'opt-n'},h('b',{text:x.name}),h('small',{text:x.note})),h('span',{class:'nm',text:fmt(x.etf,2)}),h('span',{class:'nm',text:fmt(x.px,dg)}),h('span',{class:'nm '+(x.px>P?'neg':'pos'),text:dPx(x.px,P,dg)})]));
+  const ns=(d.nodes||[]).slice().sort((a,b)=>b.strike-a.strike);const mx=Math.max(...ns.map(n=>Math.abs(n.gexM)),1);
+  const bars=h('div',{class:'gbars'},...ns.map(n=>{const px=n.strike*o.r;return h('div',{class:'gbar'},
+    h('span',{class:'nm'},fmt(px,0),h('small',{text:' '+d.symbol+' '+fmt(n.strike,n.strike%1?1:0)})),
+    h('span',{class:'gtrack'},h('i',{class:n.gexM<0?'neg':'pos',style:'width:'+(Math.abs(n.gexM)/mx*100).toFixed(0)+'%'})),
+    h('span',{class:'nm '+(n.gexM<0?'neg':'pos'),text:(n.gexM>0?'+':'')+fmt(n.gexM,1)+'M'}),
+    h('small',{class:'goi',text:'콜 '+fmt(n.callOI,0)+' · 풋 '+fmt(n.putOI,0)}))}));
+  const age=optAge(d);
+  return h('div',{style:'display:grid;gap:10px'},tbl,
+    h('div',{class:'fib-head',text:'감마가 큰 행사가 (위에서 아래로) — 초록 + 는 가격을 붙잡는 자리, 빨강 − 는 지나가면 가속되는 자리'}),bars,
+    h('p',{class:'fib-head',style:'margin:0'},'출처 '+(d.source||'')+' · '+(age?age+' 수집':'')+' · 환산 비율 ×'+o.r.toFixed(3)+' (현재가 ÷ '+d.symbol+' '+fmt(d.spot,2)+') · P/C '+(d.pcRatio15??'–')+(d.lastError&&Date.parse(d.lastError.at)>Date.parse(d.fetchedAt)?' · 최근 갱신 실패, 직전 값 표시 중':'')),
+    body&&!/403|미반영|차단/.test(body)?h('details',{class:'more'},h('summary',{text:'분석 원문 보기'}),sentList(body,false,P,dg)):null)}
+
+// per-section "what to check" + "so what now" line, computed from the section text and the current price
+const dPx=(v,P,dg)=>(v>=P?'+':'−')+fmt(Math.abs(v-P),dg);
+function tkChip(cls,label,txt){return h('span',{class:'tk '+(cls||'')},label?h('small',{text:label}):null,txt)}
+function takeFor(title,body,P,dg){
+  if(/^큰 그림/.test(title)){
+    const rows=[];
+    for(const x of sentences(body)){const m=x.match(TFRE);if(!m)continue;
+      let up=0,dn=0,rsi=null,rp=null,mm;RT.lastIndex=0;
+      while((mm=RT.exec(x))){const g=mm.groups;if(g.ind&&!g.indv.includes('·')){num(g.indv)>P?up++:dn++}if(g.rsi&&rsi==null){rsi=+g.rsi;rp=g.rsip!=null?+g.rsip:null}}
+      if(!up&&!dn&&rsi==null)continue;
+      const v=up&&!dn?['하락','bear']:dn&&!up?['상승','bull']:up||dn?[up>dn?'약세 혼조':dn>up?'강세 혼조':'혼조','flat']:['–','flat'];
+      rows.push({tf:m[1],up,dn,rsi,rp,v})}
+    if(!rows.length)return{guide:'큰 봉(일봉·4h)은 방향, 작은 봉(1h·15m)은 진입 타이밍.'};
+    const tbl=h('div',{class:'tfs'},h('span',{class:'tfs-h',text:'봉'}),h('span',{class:'tfs-h',text:'이평 위치'}),h('span',{class:'tfs-h',text:'RSI6'}),h('span',{class:'tfs-h',text:'판단'}),
+      ...rows.flatMap(r=>[h('span',{class:'tf',text:r.tf}),
+        h('span',{class:'tfs-ma'},r.up?h('span',{class:'neg',text:'머리 위 '+r.up}):null,r.up&&r.dn?' · ':null,r.dn?h('span',{class:'pos',text:'발 아래 '+r.dn}):null,!r.up&&!r.dn?'–':null),
+        h('span',{class:'nm '+(r.rsi!=null&&r.rsi<=30?'pos':r.rsi>=70?'neg':'')},r.rsi==null?'–':r.rsi+(r.rp!=null?(r.rsi>r.rp?' ▲':r.rsi<r.rp?' ▼':''):''),r.rsi!=null&&(r.rsi<=30||r.rsi>=70)?h('small',{class:'rsi-word',text:r.rsi<=30?'과매도':'과매수'}):null),
+        h('span',{class:'tk '+r.v[1],text:r.v[0]})]));
+    const ob=r=>r.rsi!=null&&r.rsi<=30?'과매도':r.rsi>=70?'과매수':'';
+    return{guide:'큰 봉(일봉·4h)은 방향, 작은 봉(1h·15m)은 진입 타이밍. 이평이 머리 위에 많을수록 반등은 저항받기 쉽고, RSI 30 이하·70 이상은 되돌림 주의.',
+      take:rows.filter(r=>r.v[0]!=='–'||ob(r)).map(r=>tkChip(r.v[0]==='–'?(ob(r)==='과매도'?'bull':'bear'):r.v[1],r.tf,[r.v[0]==='–'?'':r.v[0],ob(r)].filter(Boolean).join('·'))),extra:tbl};
+  }
+  if(/^피보/.test(title)){
+    const ps=[];for(const x of sentences(body)){const re=/(?<![\d.,])(0\.\d+|1(?:\.\d+)?)\s+(\d{1,3}(?:,\d{3})*(?:\.\d+)?)/g;let m;while((m=re.exec(x)))ps.push([m[1],num(m[2])])}
+    const a=ps.filter(p=>p[1]>P).sort((x,y)=>x[1]-y[1])[0],b=ps.filter(p=>p[1]<=P).sort((x,y)=>y[1]-x[1])[0];
+    return{guide:'반등·되돌림이 쉬어가기 쉬운 비율 가격. 현재가 바로 위 칩이 첫 저항, 바로 아래 칩이 첫 지지. 0.5·0.618이 가장 많이 반응해요.',
+      take:[a?tkChip('up','위 '+a[0],fmt(a[1],dg)+' ('+dPx(a[1],P,dg)+')'):null,b?tkChip('dn','아래 '+b[0],fmt(b[1],dg)+' ('+dPx(b[1],P,dg)+')'):null]};
+  }
+  if(/^FVG/.test(title)){
+    const gs=(sentences(body)[0]||'').split(/\s+\/\s+/);const fs=[];
+    for(const g of gs){const m=g.match(/^(\S+)\s+(하락|상승)\s+(.*)$/);if(!m)continue;for(const x of m[3].split(/\s+·\s+/)){const r=x.match(/^([\d,.]+)(?:~([\d,.]+))?/);if(r){const lo=num(r[1]),hi=num(r[2]??r[1]);fs.push({tf:m[1],d:m[2],lo:Math.min(lo,hi),hi:Math.max(lo,hi)})}}}
+    const inz=fs.find(f=>f.lo<=P&&f.hi>=P),a=fs.filter(f=>f.lo>P).sort((x,y)=>x.lo-y.lo)[0],b=fs.filter(f=>f.hi<P).sort((x,y)=>y.hi-x.hi)[0];
+    const lab=f=>f.tf+' '+f.d;const rng=f=>f.lo===f.hi?fmt(f.lo,dg):fmt(f.lo,dg)+'~'+fmt(f.hi,dg);
+    return{guide:'가격이 급하게 지나가며 남긴 빈 구간. 다시 오면 채우러 끌려가거나 그 자리에서 막히기 쉬워요. 현재가에서 가장 가까운 위·아래 FVG만 먼저 보세요.',
+      take:[inz?tkChip('near','안 '+lab(inz),rng(inz)):null,a?tkChip('up','위 '+lab(a),rng(a)+' ('+dPx(a.lo,P,dg)+')'):null,b?tkChip('dn','아래 '+lab(b),rng(b)+' ('+dPx(b.hi,P,dg)+')'):null]};
+  }
+  if(/^거래량/.test(title)){
+    const s0=sentences(body)[0]||'';const g=k=>{const m=s0.match(new RegExp('(?<!네이키드 )'+k+'\\s+('+NUMP+')'));return m?num(m[1]):null};
+    const poc=g('POC'),vah=g('VAH'),val=g('VAL');
+    const nk=[...body.matchAll(new RegExp('네이키드 POC\\s+('+NUMP+')','g'))].map(m=>num(m[1]));
+    const t=[];
+    if(vah!=null&&val!=null){if(P<val)t.push(tkChip('dn','가치 영역','아래 → 약세 · VAL '+fmt(val,dg)+' 회복 여부'));else if(P>vah)t.push(tkChip('up','가치 영역','위 → 강세 · VAH '+fmt(vah,dg)+' 지지 여부'));else t.push(tkChip('flat','가치 영역','안 → 박스 · POC '+(poc!=null?fmt(poc,dg):'–')+' 기준'))}
+    if(nk.length)t.push(tkChip('near','네이키드 POC',nk.map(v=>fmt(v,dg)+' ('+dPx(v,P,dg)+')').join(' · ')));
+    return{guide:'거래가 가장 많이 몰린 가격(POC)과 거래 70%가 몰린 구간(VAH~VAL). 현재가가 이 영역 밖이면 추세, 안이면 박스. 아직 안 닿은 네이키드 POC는 자석 같은 목표예요.',take:t};
+  }
+  if(/^옵션/.test(title)){
+    if(/403|미반영|차단/.test(body)&&!/\d\([+−-]\d/.test(body))return{guide:'딜러 헤지 때문에 가격이 끌리거나 막히는 자리.',take:[tkChip('flat','','이번 분석엔 옵션 데이터 없음 — 건너뛰어도 돼요')]};
+    const ns=[...body.matchAll(/(?<![\d,.])(\d{1,3}(?:,\d{3})*)\(([+−-]\d[\d.]*)/g)].map(m=>({p:num(m[1]),g:num(m[2].replace('−','-'))}));
+    const big=ns.slice().sort((a,b)=>Math.abs(b.g)-Math.abs(a.g))[0];const mp=body.match(/맥스페인\s+\S*?\s?(?:\([^)]*\)\s*)?(\d{1,3}(?:,\d{3})*)/);
+    return{guide:'딜러 헤지 때문에 가격이 끌리거나 막히는 자리. 음(−)감마가 큰 노드 근처는 변동성이 커지고, 만기 직전엔 맥스페인 쪽으로 끌리는 경향이 있어요.',
+      take:[big?tkChip(big.g<0?'up':'dn','최대 감마',fmt(big.p,0)+' ('+(big.g>0?'+':'')+big.g+')'):null,mp?tkChip('near','가까운 맥스페인',mp[1]):null]};
+  }
+  if(/^일정/.test(title)){
+    const ss=sentences(body).filter(x=>/\d{1,2}:\d{2}/.test(x));const key=ss.find(x=>/고용|CPI|PCE|FOMC|GDP|PMI|금리|연설|JOLTS|PPI/.test(x))||ss[0];
+    return{guide:'지표 발표 전후 30분은 차트 신호가 무시되고 급변할 수 있어요. 진입·손절 위치를 이 시간에 맞춰 조절하세요.',take:key?[tkChip('near','주의',key.replace(/\s*\([^)]*ET\)/,''))]:null};
+  }
+  return null;
+}
+function sentList(body,big,P,dg){
+  const ss=sentences(body);
+  return h('ul',{class:'sum-list'},...ss.map((x,i)=>{
+    const m=x.match(TFRE);
+    const concl=big&&i===ss.length-1&&!m;
+    const rest=m?x.slice(m[0].length):x;
+    const cl=concl?[rest]:clauses(rest);
+    return h('li',{class:concl?'concl':null},
+      m?h('span',{class:'tf',text:m[1]}):h('span',{class:'tf lead',text:concl?'결론':'·'}),
+      h('div',{class:'cl'},...cl.map(c=>h('div',null,...rich(c,P,dg)))));
+  }));
+}
+// option node list "1,600(−0.96, 풋 41,435) · 1,550(−0.18) · …" → chips
+function nodeBlock(body,P,dg){
+  const ss=sentences(body);const rows=[];let hit=false;
+  for(const x of ss){const parts=x.split(/\s+·\s+/);const re=/^(\d[\d,.]*)\(([+−-]?\d[\d.]*)(?:,\s*(.*))?\)$/;
+    if(parts.length>=3&&parts.filter(p=>re.test(p)).length>=parts.length-1){hit=true;
+      rows.push(h('div',{class:'chips'},...parts.map(p=>{const m=p.match(re);if(!m)return h('span',{class:'pchip',text:p});const g=num(m[2].replace('−','-'));
+        return h('span',{class:'pchip node '+(g<0?'neg':'pos'),title:'순감마 '+m[2]},h('b',null,m[1]),h('small',{class:g<0?'neg':'pos',text:m[2]}),m[3]?h('small',{text:m[3]}):null)})))}
+    else rows.push(h('div',{class:'cl'},...clauses(x).map(c=>h('div',null,...rich(c,P,dg)))))}
+  return hit?h('div',{style:'display:grid;gap:8px'},h('div',{class:'fib-head',text:'옵션 노드 — 가격(순감마, 미결제약정)'}),...rows):null;
+}
+function fibBlock(body,P,dg,near){
+  const ss=sentences(body);const rows=[];
+  for(const x of ss){const re=/(?<![\d.,])(0\.\d+|1(?:\.\d+)?)\s+(\d{1,3}(?:,\d{3})*(?:\.\d+)?)/g;let m,first=null;const pairs=[];
+    while((m=re.exec(x))){if(first==null)first=m.index;pairs.push([m[1],num(m[2])])}
+    if(pairs.length<2){rows.push(h('div',{class:'fib-head',text:x}));continue}
+    rows.push(h('div',{class:'fib'},h('div',{class:'fib-head',text:x.slice(0,first).trim()}),
+      h('div',{class:'chips'},...pairs.map(([r,v])=>h('span',{class:'pchip '+(near(v)?'near':P!=null&&v>P?'up':'dn'),title:P!=null?(v>P?'현재가 위':'현재가 아래'):null},h('small',{text:r}),fmt(v,dg))))))}
+  return h('div',{style:'display:grid;gap:10px'},...rows);
+}
+function fvgBlock(body){
+  const ss=sentences(body);
+  const gs=(ss[0]||'').split(/\s+\/\s+/).map(g=>g.trim()).filter(Boolean);
+  const rows=[];
+  for(const g of gs){const m=g.match(/^(\S+)\s+(하락|상승)\s+(.*)$/);if(!m)return null;
+    const items=m[3].split(/\s+·\s+/).map(x=>{const mm=x.match(/^([\d,.]+(?:~[\d,.]+)?)\s*(?:\((.*)\))?$/);return mm?h('span',{class:'pchip'},mm[1],mm[2]?h('small',{text:mm[2]}):null):h('span',{class:'pchip',text:x})});
+    rows.push(h('div',{class:'fvg-g'},h('b',{class:m[2]==='하락'?'dn':'up'},h('span',{class:'tf',text:m[1]}),m[2]==='하락'?'▼ 하락':'▲ 상승'),h('div',{class:'chips'},...items)))}
+  for(const x of ss.slice(1))rows.push(h('div',{class:'fib-head',text:'※ '+x}));
+  return h('div',{style:'display:grid;gap:8px'},...rows);
+}
+function scWhy(t){
+  const parts=String(t).split(/(?<=[.。])\s+|\s*→\s*/).map(x=>x.trim()).filter(Boolean);
+  const tag=x=>/^손절/.test(x)?'손절':/^TP\d?|^목표/.test(x)?'목표':/^보상|손익비/.test(x)?'손익비':'근거';
+  return h('ul',{class:'sc-why'},...parts.map(x=>h('li',null,h('b',{text:tag(x)}),h('span',{text:x}))));
+}
+
 function renderAnalysis(){
   const body=$('anBody'),tabsEl=$('anTabs');
   const items=(anDoc&&Array.isArray(anDoc.items))?anDoc.items:[];
@@ -237,17 +581,18 @@ function renderAnalysis(){
   if(old)kids.push(h('div',{class:'banner warn',text:'오늘 분석이 아직 없어 가장 최근 분석을 보여 주고 있어요.'}));
   kids.push(h('div',{class:'an-top'},h('span',{class:'an-price',text:num(it.price)!=null?fmt(it.price,dg):'–'}),h('span',{class:'bias '+bcls,text:it.bias==='상승'||it.bias==='하락'?it.bias+' 우위':'중립 · 박스'}),h('span',{class:'hint',text:it.asOf||''})));
   if(it.headline)kids.push(h('p',{class:'an-headline',text:it.headline}));
-  const ch=drawChart(it);
+  const opt=optFor(it);
+  const ch=drawChart(opt?{...it,zones:[...(it.zones||[]),...optZones(opt)]}:it);
   if(ch){kids.push(ch);kids.push(h('div',{class:'legend'},...[['res','저항','var(--bad)'],['sup','지지','var(--good)'],['liq','유동성 $$$','var(--accent)'],['gamma','감마 노드','#7d6be0'],['fvg','FVG','var(--muted)']].map(([,t,c])=>h('span',null,h('i',{style:'background:'+c+';opacity:.5'}),t)),h('span',{text:'점선 = 시나리오 예상 경로'})))}
-  if(it.summary)kids.push(h('p',{class:'an-sum',text:it.summary}));
+  if(it.summary||opt)kids.push(renderSummary(it.summary||'',num(it.price),dg,opt));
   const zs=(it.zones||[]).slice().sort((a,b)=>(num(b.hi)||0)-(num(a.hi)||0));
-  if(zs.length){kids.push(h('h3',{text:'핵심 구간 (위에서 아래로)'}));kids.push(h('div',{class:'zones'},...zs.map(z=>h('div',{class:'zone '+(z.kind||'')},h('b',{text:(z.lo===z.hi?fmtL(z.lo):fmtL(z.lo)+'–'+fmtL(z.hi))}),h('span',{text:(ZK[z.kind]||'')+(z.label?' · '+z.label:'')}),z.why?h('p',{text:z.why}):null))))}
+  if(zs.length)kids.push(...renderZones(zs,num(it.price),dg));
   const sc=it.scenarios||[];
   if(sc.length){kids.push(h('h3',{text:'시나리오'}));kids.push(h('div',{class:'scen'},...sc.map(p=>{const d=p.dir==='long'||p.dir==='short'?p.dir:'wait';
     const tp=Array.isArray(p.tp)?p.tp.filter(v=>num(v)!=null).map(fmtL).join(' / '):'';
     return h('div',{class:'sc '+d},h('div',{class:'sc-t',text:(p.name||'')+' · '+(d==='long'?'매수':d==='short'?'매도':'관망')}),p.trigger?h('p',{text:'조건: '+p.trigger}):null,
       (num(p.entry)!=null||num(p.sl)!=null||tp)?h('div',{class:'calc'},h('div',null,h('span',{text:'진입'}),h('b',{text:fmtL(p.entry)})),h('div',null,h('span',{text:'손절'}),h('b',{text:fmtL(p.sl)})),h('div',null,h('span',{text:'익절'}),h('b',{text:tp||'–'}))):null,
-      p.why?h('p',{class:'hint',text:p.why}):null)})))}
+      p.why?scWhy(p.why):null)})))}
   if(it.invalid)kids.push(h('p',{class:'hint',text:'무효 조건: '+it.invalid}));
   const foot=[anDoc.macro,anDoc.dataNote].filter(Boolean).join('\n');
   if(foot)kids.push(h('p',{class:'hint',style:'white-space:pre-line',text:foot}));
@@ -255,6 +600,7 @@ function renderAnalysis(){
 }
 
 async function load(){
+  await Promise.all(Object.values(OPT_SYM).map(async s=>{try{const r=await fetch('options/'+s+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.spot)optDocs[s]=d}}catch(e){}}));
   try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;anDoc=normAn(await r.json());renderAnalysis();
     const d=new Date();$('todayLabel').textContent=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
   catch(e){$('anBody').replaceChildren(h('div',{class:'empty',text:'분석을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'}))}

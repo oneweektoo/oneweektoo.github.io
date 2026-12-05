@@ -1,0 +1,45 @@
+name: options gamma (GLD · QQQ)
+
+# Runs ~30 min before each scheduled analysis (08:11 · 16:11 · 22:11 KST) so the analysis can read options/*.json.
+# GitHub cron is UTC and may start a few minutes late.
+on:
+  schedule:
+    - cron: "40 22 * * 0-4"   # 07:40 KST Mon–Fri
+    - cron: "40 6 * * 1-5"    # 15:40 KST Mon–Fri
+    - cron: "40 12 * * 1-5"   # 21:40 KST Mon–Fri
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-gamma
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance
+      - name: Fetch chains and compute gamma levels
+        env:
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+          TRADIER_BASE: ${{ vars.TRADIER_BASE }}
+        run: python scripts/options_gex.py
+      - name: Commit options/*.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add options
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "options 갱신 $(TZ=Asia/Seoul date '+%m/%d %H:%M') KST"
+          # the analysis task also pushes data.json; rebase and retry instead of failing
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
