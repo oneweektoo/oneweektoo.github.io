@@ -150,6 +150,10 @@ td{font-family:var(--font-num)} td:first-child{font-family:var(--font-ui)}
 .cp-tip{font-size:13px;background:var(--panel-2);border-radius:8px;padding:6px 10px;display:grid;gap:4px}
 .legend i.lg-line{height:0;border-top:2px dashed;border-radius:0;vertical-align:3px;width:14px;background:none}
 .legend i.lg-line.res{border-color:var(--bad)} .legend i.lg-line.sup{border-color:var(--good)} .legend i.lg-line.thick{border-top:3px solid var(--muted)}
+.vol{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;background:var(--panel-2);border-radius:8px;padding:6px 10px}
+.vol span{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap} .vol small{font-size:11px;color:var(--muted)}
+.vol .warm b{color:var(--warn)} .vol .hot b{color:var(--bad)} .vol .vol-w{color:var(--bad);font-weight:700}
+.cat.c-ses{color:#2a7ab0;border-color:#2a7ab0}
 /* price ladder */
 .ld{display:grid;gap:0;background:var(--panel-2);border-radius:10px;padding:8px 12px}
 .ld-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:6px}
@@ -346,8 +350,32 @@ function candlesFor(it,tf){
   return c?{c,synth}:null;
 }
 function shortName(p){return (p.tf?p.tf+' ':'')+p.label.replace(/^(상승|하락) FVG/,'FVG').replace(/^되돌림 |^반등 /,'피보 ')}
+/* session levels computed from the candles: trading day starts 07:00 KST.
+   전일 고·저 / 전주 고·저 / last completed 아시아(07–16) · 런던(16–22:30) · 뉴욕(22:30–07) session high·low */
+const DAY0=7*3600,SESS=[['아시아',7*3600,16*3600],['런던',16*3600,22.5*3600],['뉴욕',22.5*3600,31*3600]];
+const kstSec=t=>t+9*3600;
+function dayStart(t){const k=kstSec(t);return Math.floor((k-DAY0)/86400)*86400+DAY0-9*3600}
+function hl(bars){return bars.length?[Math.max(...bars.map(b=>b[2])),Math.min(...bars.map(b=>b[3]))]:null}
+function sessionLevels(it){
+  const fine=okCandles(it.candles15m),h1=okCandles(it.candles1h||it.candles),d1=okCandles(it.candles1d),bars=fine||h1;
+  if(!bars)return{levels:[],vol:null};
+  const sec=fine?900:3600,last=bars.at(-1)[0],D0=dayStart(last),out=[];
+  const add=(v,name,base)=>{if(v!=null&&isFinite(v))out.push({lo:v,hi:v,px:v,name,cat:'세션',tf:'all',score:impScore({cat:'세션',base}),liq:false})};
+  // previous trading day (skip empty weekend days)
+  for(let k=1;k<=4;k++){const s0=D0-86400*k,p=hl(bars.filter(b=>b[0]>=s0&&b[0]<s0+86400));if(p){add(p[0],'전일 고점',4.5);add(p[1],'전일 저점',4.5);break}}
+  // previous week from daily candles (week starts Monday)
+  if(d1){const wk=t=>{const d=new Date(kstSec(t)*1000),w=(d.getUTCDay()+6)%7;return Math.floor(kstSec(t)/86400)-w};const cur=wk(last);
+    const pw=d1.filter(b=>wk(b[0])===cur-7),p=hl(pw);if(p){add(p[0],'전주 고점',4.5);add(p[1],'전주 저점',4.5)}}
+  // last completed instance of each session
+  for(const[name,a,b]of SESS)for(let k=0;k<=4;k++){const s0=D0-86400*k+a,e0=D0-86400*k+b;if(e0>last+sec)continue;
+    const p=hl(bars.filter(x=>x[0]>=s0&&x[0]<e0));if(p){add(p[0],name+' 고점',3.5);add(p[1],name+' 저점',3.5);break}}
+  // volatility: 1h ATR, 14-day average daily range, today's range so far
+  const A=atr1h(it),today=hl(bars.filter(b=>b[0]>=D0));
+  let adr=null;if(d1&&d1.length>15){const done=d1.filter(b=>b[0]<D0).slice(-14);adr=done.reduce((s,b)=>s+b[2]-b[3],0)/done.length}
+  return{levels:out,vol:{atr:A,adr,todayRange:today?today[0]-today[1]:null}};
+}
 function buildLevels(it,opt,P){
-  const L=[];
+  const L=[...sessionLevels(it).levels];
   for(const z of it.zones||[])for(const p of parseWhyList(z.why,P)){if(p.lo==null)continue;const s=impScore(p);
     L.push({lo:p.lo,hi:p.hi,px:p.lo===p.hi?p.lo:(p.lo+p.hi)/2,name:shortName(p),cat:p.cat,tf:TFMAP[p.tf]||'all',score:s,liq:p.liq})}
   if(opt){let mp=0;for(const x of optLevels(opt)){if(x.k==='mp'&&mp++)continue;L.push({lo:x.px,hi:x.px,px:x.px,name:x.name.replace('감마 ',''),cat:'옵션',tf:'all',score:x.k==='mp'?3.6:5})}}
@@ -382,12 +410,18 @@ function chartPanel(it,opt){
       tfSel==='1h'&&(it.scenarios||[]).some(p=>p.path&&p.path.length)?h('button',{type:'button','aria-pressed':String(showPaths),onclick:()=>{showPaths=!showPaths;draw()}},'시나리오 경로'):null);
     const chart=cd?tfChart(it,cd.c,cl,P,dg):h('div',{class:'empty',text:'이 봉의 캔들 데이터가 아직 없어요. 다음 분석부터 표시돼요.'});
     const note=cd&&cd.synth?h('p',{class:'hint',style:'margin:0',text:'4시간봉은 1시간봉을 합쳐 만든 임시 차트예요 (최근 며칠치).'}):null;
-    wrap.replaceChildren(...[h('div',{class:'cp-bar'},tabs,opts),chart.svg||chart,chart.tip,note].filter(Boolean),
+    wrap.replaceChildren(...[h('div',{class:'cp-bar'},tabs,opts),volLine(it,dg),chart.svg||chart,chart.tip,note].filter(Boolean),
       h('div',{class:'legend'},h('span',null,h('i',{class:'lg-line res'}),'저항 (현재가 위)'),h('span',null,h('i',{class:'lg-line sup'}),'지지 (현재가 아래)'),h('span',null,h('i',{class:'lg-line thick'}),'굵을수록 중요'),h('span',null,h('i',{style:'background:var(--muted);opacity:.25'}),'분석 구간'),h('span',{text:'차트를 누르면 가격이 보여요'})),
       ladder(cl,P,dg,chart));
   }
   draw();return wrap;
 }
+function volLine(it,dg){const v=sessionLevels(it).vol;if(!v||(!v.atr&&!v.adr))return null;
+  const used=v.adr&&v.todayRange!=null?v.todayRange/v.adr:null;
+  return h('div',{class:'vol'},v.atr?h('span',null,h('small',{text:'1시간봉 평균 변동폭'}),h('b',{class:'nm',text:fmt(v.atr,dg)})):null,
+    v.adr?h('span',null,h('small',{text:'하루 평균 변동폭 (14일)'}),h('b',{class:'nm',text:fmt(v.adr,dg)})):null,
+    used!=null?h('span',{class:used>=.9?'hot':used>=.7?'warm':''},h('small',{text:'오늘 움직인 폭'}),h('b',{class:'nm',text:fmt(v.todayRange,dg)+' ('+Math.round(used*100)+'%)'}),
+      used>=.9?h('small',{class:'vol-w',text:'하루치를 거의 다 움직였어요 — 추격 진입 주의'}):null):null)}
 function tfChart(it,cs,cl,P,dg){
   const W=Math.max(320,Math.min(760,Math.round($('anBody').clientWidth||560))),H=W<520?330:400;
   const axisW=W<520?62:70,padT=12,padB=22,padL=4;
@@ -466,7 +500,7 @@ function ladder(cl,P,dg,chart){
       h('span',{class:'imp'},'●'.repeat(c.tier),h('i',{text:'●'.repeat(3-c.tier)})),
       h('b',{class:'ld-px',text:c.lo!==c.hi&&c.hi-c.lo>Math.abs(P)*.0005?fmt(c.lo,dg)+'~'+fmt(c.hi,dg):fmt(c.px,dg)}),
       h('span',{class:'ld-d',text:dPx(c.px,P,dg)}),
-      h('span',{class:'ld-n'},...c.items.map(x=>h('span',{class:'ld-i'},h('small',{class:'cat '+(x.cat==='옵션'?'c-opt':x.cat==='고·저점'?'c-hl':''),text:x.cat}),x.name,x.liq?h('span',{class:'liq-tag',text:'$$$'}):null)))));
+      h('span',{class:'ld-n'},...c.items.map(x=>h('span',{class:'ld-i'},h('small',{class:'cat '+(x.cat==='옵션'?'c-opt':x.cat==='고·저점'?'c-hl':x.cat==='세션'?'c-ses':''),text:x.cat}),x.name,x.liq?h('span',{class:'liq-tag',text:'$$$'}):null)))));
   }
   if(!done)out.push(h('div',{class:'ld-now',text:'현재가 '+fmt(P,dg)}));
   const box=h('div',{class:'ld'},h('div',{class:'ld-h'},h('h3',{text:(tfSel==='1d'?'일봉':tfSel)+' 지지·저항 가격표'}),h('span',{class:'hint',text:(tfOnly?'이 봉 근거만':'이 봉 + 공통(거래량·피보·고저점·옵션)')+(ladderAll?' · 현재가 ±6%':' · 가까운 위·아래 5개')+(far?` · 먼 가격 ${far}개 생략`:'')})),...out,
@@ -520,15 +554,16 @@ function renderZones(zs,P,dg){
   const box=h('div',{class:'zones'},...items);
   const btn=h('button',{type:'button',class:'btn small',text:'모두 펼치기',onclick:()=>{const ds=[...box.querySelectorAll('details')];const all=ds.every(d=>d.open);ds.forEach(d=>d.open=!all);btn.textContent=all?'모두 펼치기':'모두 접기'}});
   return[h('div',{class:'z-headrow'},h('h3',{text:'핵심 구간과 근거 (위에서 아래로)'}),btn),
-    h('p',{class:'z-crit',text:'근거는 중요도순 ●●● 핵심 · ●● 주요 · ● 보조 — 상위 타임프레임, 손절 물량($$$), 완료 세션·네이키드 POC, 피보 0.618·0.5, 옵션 플립을 우선해요.'}),box];
+    h('p',{class:'z-crit',text:'근거는 중요도순 ●●● 핵심 · ●● 주요 · ● 보조 — 상위 타임프레임, 손절 물량($$$), 완료 세션·네이키드 POC, 피보 0.618·0.5, 옵션 플립, 전일·전주 고저를 우선해요.'}),box];
 }
-// importance = what kind of level it is + how high the timeframe is
+// importance = what kind of level it is + how high the timeframe is (rule-of-thumb weights; to be replaced by backtest results)
 const TFW={'월봉':5,'주봉':4.5,'일봉':4,'4h':3,'2h':2.5,'1h':2,'30m':1.5,'15m':1,'5m':.5,'3m':.3,'1m':.2};
 function impScore(p){
   const L=p.label||'',t=p.raw||L;let b=1;
   switch(p.cat){
     case '옵션':b=/플립/.test(t)?5:/맥스페인/.test(t)?4:/감마/.test(t)?4:3.5;break;
     case '고·저점':b=p.liq?5:/24h|72h|오늘|전일|주간|\d+\/\d+/.test(t)?4:/종가|시가/.test(t)?3:3;break;
+    case '세션':b=p.base||3.5;break;
     case '거래량':b=/네이키드/.test(t)?5:/진행/.test(t)?2:/POC/.test(t)?4:3.5;if(/네이키드/.test(t)&&/POC/.test(t))b=5;break;
     case '피보':{const r=(t.match(/0\.\d+/)||[''])[0];b={'0.618':4,'0.5':3.5,'0.786':3.5,'0.382':3,'0.236':2}[r]??2.5;if(/72h|주간|일봉/.test(t))b+=.5;break}
     case 'EMA':{const n=+(L.match(/EMA(\d+)/)||[0,0])[1];b=1.5+(n>=240?1.5:n>=120?1.2:n>=60?1:n>=20?.8:.3);break}
