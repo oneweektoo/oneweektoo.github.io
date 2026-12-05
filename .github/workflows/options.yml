@@ -1,12 +1,16 @@
 name: options gamma (GLD · QQQ)
 
-# Runs ~30 min before each scheduled analysis (08:11 · 16:11 · 22:11 KST) so the analysis can read options/*.json.
-# GitHub cron is UTC and may start a few minutes late.
+# US options only trade 23:30–06:00 KST (winter), so fetch only when the data can have changed,
+# ~30 min before the analysis that uses it. GitHub cron is UTC (no DST) and may start a few minutes late.
+#   07:40 KST  US close values            → 08:11 · 12:11 · 16:11 · 18:11 analyses
+#   21:40 KST  new open interest (OCC)     → 22:11 analysis
+#   00:15 KST  intraday, ~45 min after open → 00:40 analysis
+# In US/UK summer time (Mar–Nov) the sessions start 1h earlier; shift 00:15 → 23:15 KST then.
 on:
   schedule:
     - cron: "40 22 * * 0-4"   # 07:40 KST Mon–Fri
-    - cron: "40 6 * * 1-5"    # 15:40 KST Mon–Fri
     - cron: "40 12 * * 1-5"   # 21:40 KST Mon–Fri
+    - cron: "15 15 * * 1-5"   # 00:15 KST Tue–Sat (US session Mon–Fri)
   workflow_dispatch:
 
 permissions:

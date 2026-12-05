@@ -7,7 +7,7 @@
 ## 옵션 감마 (GLD · QQQ)
 
 CBOE 지연시세 페이지는 자동 요청에 403을 돌려주므로, GitHub Actions(`.github/workflows/options.yml`)가
-분석 30분 전(07:40 · 15:40 · 21:40 KST, 평일)에 Yahoo Finance(yfinance)에서 45일 이내 옵션 체인을 받아
+미국 옵션 데이터가 바뀌는 때에 맞춰(07:40 마감값 · 21:40 새 미결제약정 · 00:15 장중, KST 평일) Yahoo Finance(yfinance)에서 45일 이내 옵션 체인을 받아
 `options/GLD.json`, `options/QQQ.json`에 순감마 · 감마 플립 · 콜월/풋월 · 상위 노드 · 맥스페인 · P/C를 기록합니다.
 페이지는 이 파일을 읽어 금·나스닥 탭의 옵션 섹션에 보여 줍니다.
 
