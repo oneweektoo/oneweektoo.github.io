@@ -266,6 +266,9 @@ td{font-family:var(--font-num)} td:first-child{font-family:var(--font-ui)}
 .sc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:14px}
 .sc.long{border-left:3px solid var(--good)} .sc.short{border-left:3px solid var(--bad)} .sc.wait{border-left:3px solid var(--muted)}
 .sc-t{font-weight:700} .sc p{margin:0}
+.sc-inv{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:baseline;font-size:13px;background:var(--warn-soft);border-radius:8px;padding:7px 10px}
+.sc-inv>b{font-size:11px;font-weight:700;color:var(--warn);text-align:center;border:1px solid var(--warn);border-radius:4px;padding:1px 0}
+.sc-inv>div{display:grid;gap:2px;line-height:1.8} .sc-next{color:var(--muted)}
 .sc .calc div{padding:6px 8px}
 /* live chart values (TradingView alert e-mails → live/{symbol}) */
 .lv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -708,6 +711,13 @@ function scWhy(t){
   return h('ul',{class:'sc-why'},...parts.map(x=>h('li',null,h('b',{text:tag(x)}),h('span',{text:x}))));
 }
 
+// "1시간봉이 3,676 위 마감하면 A 무효, 3,689~3,701(…) 시험." → by.A = {cond, next}; unmatched sentences stay in rest
+function parseInvalid(t){const by={},rest=[];
+  for(const x of sentences(t||'')){const m=x.match(/^(.*?)(?:하면|시)\s*([A-Z](?:\s*[·,/]\s*[A-Z])*)\s*(?:시나리오\s*)?무효[,，]?\s*(.*)$/);
+    if(!m){rest.push(x);continue}
+    for(const k of m[2].split(/\s*[·,/]\s*/))by[k]={cond:m[1].trim(),next:m[3].trim()}}
+  return{by,rest}}
+
 function renderAnalysis(){
   const body=$('anBody'),tabsEl=$('anTabs');
   const items=(anDoc&&Array.isArray(anDoc.items))?anDoc.items:[];
@@ -721,7 +731,7 @@ function renderAnalysis(){
   const bcls=it.bias==='상승'?'up':it.bias==='하락'?'down':'flat';
   const kids=[];
   if(old)kids.push(h('div',{class:'banner warn',text:'오늘 분석이 아직 없어 가장 최근 분석을 보여 주고 있어요.'}));
-  kids.push(h('div',{class:'an-top'},h('span',{class:'an-price',text:num(it.price)!=null?fmt(it.price,dg):'–'}),h('span',{class:'bias '+bcls,text:it.bias==='상승'||it.bias==='하락'?it.bias+' 우위':'중립 · 박스'}),h('span',{class:'hint',text:it.asOf||''})));
+  kids.push(h('div',{class:'an-top'},h('span',{class:'an-price',text:num(it.price)!=null?fmt(it.price,dg):'–'}),h('span',{class:'bias '+bcls,text:it.bias==='상승'||it.bias==='하락'?it.bias+' 우위':'중립 · 박스'})));
   if(it.headline)kids.push(h('p',{class:'an-headline',text:it.headline}));
   const opt=optFor(it);
   kids.push(chartPanel(it,opt));
@@ -729,14 +739,15 @@ function renderAnalysis(){
   const zs=(it.zones||[]).slice().sort((a,b)=>(num(b.hi)||0)-(num(a.hi)||0));
   if(zs.length)kids.push(...renderZones(zs,num(it.price),dg));
   const sc=it.scenarios||[];
+  const inv=parseInvalid(it.invalid);
   if(sc.length){kids.push(h('h3',{text:'시나리오'}));kids.push(h('div',{class:'scen'},...sc.map(p=>{const d=p.dir==='long'||p.dir==='short'?p.dir:'wait';
     const tp=Array.isArray(p.tp)?p.tp.filter(v=>num(v)!=null).map(fmtL).join(' / '):'';
+    const key=(String(p.name||'').match(/^([A-Z])\b/)||[])[1];const iv=key?inv.by[key]:null;
     return h('div',{class:'sc '+d},h('div',{class:'sc-t',text:(p.name||'')+' · '+(d==='long'?'매수':d==='short'?'매도':'관망')}),p.trigger?h('p',{text:'조건: '+p.trigger}):null,
       (num(p.entry)!=null||num(p.sl)!=null||tp)?h('div',{class:'calc'},h('div',null,h('span',{text:'진입'}),h('b',{text:fmtL(p.entry)})),h('div',null,h('span',{text:'손절'}),h('b',{text:fmtL(p.sl)})),h('div',null,h('span',{text:'익절'}),h('b',{text:tp||'–'}))):null,
+      iv?h('div',{class:'sc-inv'},h('b',{text:'무효'}),h('div',null,h('span',null,...rich(iv.cond,num(it.price),dg)),iv.next?h('span',{class:'sc-next'},'→ ',...rich(iv.next,num(it.price),dg)):null)):null,
       p.why?scWhy(p.why):null)})))}
-  if(it.invalid)kids.push(h('p',{class:'hint',text:'무효 조건: '+it.invalid}));
-  const foot=[anDoc.macro,anDoc.dataNote].filter(Boolean).join('\n');
-  if(foot)kids.push(h('p',{class:'hint',style:'white-space:pre-line',text:foot}));
+  if(inv.rest.length)kids.push(h('p',{class:'hint',text:'무효 조건: '+inv.rest.join(' ')}));
   body.replaceChildren(...kids);
 }
 
