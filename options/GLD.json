@@ -1,7 +1,7 @@
 {
  "symbol": "GLD",
  "source": "Yahoo Finance (OI 전일 기준, 감마는 IV로 계산)",
- "fetchedAt": "2026-12-05T09:46:14Z",
+ "fetchedAt": "2026-12-05T09:51:02Z",
  "spot": 346.91,
  "expirations": [
   "2026-12-07",
@@ -20,41 +20,41 @@
   "2027-01-15"
  ],
  "unit": "GEX = $M per 1% move; dealers long calls / short puts (call +, put −)",
- "netGammaM": 48.43,
+ "netGammaM": 48.42,
  "regime": "positive",
- "flip": 345.32,
+ "flip": 345.33,
  "callWall": {
   "strike": 353.0,
-  "gexM": 39.88,
+  "gexM": 39.89,
   "callOI": 21195
  },
  "putWall": {
   "strike": 330.0,
-  "gexM": -94.9,
+  "gexM": -94.91,
   "putOI": 82255
  },
  "nodes": [
   {
    "strike": 330.0,
-   "gexM": -94.9,
+   "gexM": -94.91,
    "callOI": 9296,
    "putOI": 82255
   },
   {
    "strike": 335.0,
-   "gexM": -94.67,
+   "gexM": -94.68,
    "callOI": 8799,
    "putOI": 76663
   },
   {
    "strike": 353.0,
-   "gexM": 39.88,
+   "gexM": 39.89,
    "callOI": 21195,
    "putOI": 975
   },
   {
    "strike": 355.0,
-   "gexM": -32.87,
+   "gexM": -32.88,
    "callOI": 15026,
    "putOI": 41777
   },
@@ -102,7 +102,7 @@
   {
    "expiration": "2027-01-15",
    "strike": 352.0,
-   "oi": 1506217
+   "oi": 1505777
   }
  ],
  "pcRatio15": 1.2,
@@ -211,7 +211,7 @@
   },
   {
    "strike": 330.0,
-   "gexM": -94.9,
+   "gexM": -94.91,
    "callOI": 9296,
    "putOI": 82255
   },
@@ -241,7 +241,7 @@
   },
   {
    "strike": 335.0,
-   "gexM": -94.67,
+   "gexM": -94.68,
    "callOI": 8799,
    "putOI": 76663
   },
@@ -313,7 +313,7 @@
   },
   {
    "strike": 347.0,
-   "gexM": 14.55,
+   "gexM": 14.56,
    "callOI": 4051,
    "putOI": 798
   },
@@ -349,7 +349,7 @@
   },
   {
    "strike": 353.0,
-   "gexM": 39.88,
+   "gexM": 39.89,
    "callOI": 21195,
    "putOI": 975
   },
@@ -361,7 +361,7 @@
   },
   {
    "strike": 355.0,
-   "gexM": -32.87,
+   "gexM": -32.88,
    "callOI": 15026,
    "putOI": 41777
   },
@@ -385,7 +385,7 @@
   },
   {
    "strike": 359.0,
-   "gexM": 1.43,
+   "gexM": 1.42,
    "callOI": 1846,
    "putOI": 933
   },
