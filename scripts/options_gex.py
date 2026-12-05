@@ -12,7 +12,7 @@ Env:
   TRADIER_TOKEN  optional, Tradier API access token (GitHub secret)
   TRADIER_BASE   optional, default https://sandbox.tradier.com/v1 (free developer sandbox, 15-min delayed);
                  set to https://api.tradier.com/v1 for a brokerage-account token
-  SYMBOLS        optional, default "GLD,QQQ"
+  SYMBOLS        optional, default "GLD,QQQ,USO" (USO = WTI ETF, used for Brent levels)
   MAX_DAYS       optional, expirations within this many days are used (default 45)
 
 Conventions (same as the common "GEX" convention):
@@ -26,7 +26,7 @@ from datetime import datetime, timezone, timedelta
 
 BASE = (os.environ.get("TRADIER_BASE") or "https://sandbox.tradier.com/v1").rstrip("/")
 TOKEN = os.environ.get("TRADIER_TOKEN", "")
-SYMBOLS = [s.strip().upper() for s in os.environ.get("SYMBOLS", "GLD,QQQ").split(",") if s.strip()]
+SYMBOLS = [s.strip().upper() for s in os.environ.get("SYMBOLS", "GLD,QQQ,USO").split(",") if s.strip()]
 MAX_DAYS = int(os.environ.get("MAX_DAYS", "45"))
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "options")
 ET = timezone(timedelta(hours=-5))  # close enough for time-to-expiry; DST error is < 1h

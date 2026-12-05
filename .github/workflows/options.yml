@@ -1,4 +1,4 @@
-name: options gamma (GLD · QQQ)
+name: options gamma (GLD · QQQ · USO)
 
 # US options only trade 23:30–06:00 KST (winter), so fetch only when the data can have changed,
 # ~30 min before the analysis that uses it. GitHub cron is UTC (no DST) and may start a few minutes late.
