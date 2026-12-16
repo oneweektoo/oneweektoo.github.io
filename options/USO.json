@@ -1,7 +1,7 @@
 {
  "symbol": "USO",
  "source": "Yahoo Finance (OI 전일 기준, 감마는 IV로 계산)",
- "fetchedAt": "2026-12-16T07:23:49Z",
+ "fetchedAt": "2026-12-16T09:57:55Z",
  "spot": 127.39,
  "expirations": [
   "2026-12-16",
@@ -15,9 +15,9 @@
   "2027-01-29"
  ],
  "unit": "GEX = $M per 1% move; dealers long calls / short puts (call +, put −)",
- "netGammaM": -0.13,
+ "netGammaM": -0.12,
  "regime": "negative",
- "flip": 127.44,
+ "flip": 127.45,
  "callWall": {
   "strike": 135.0,
   "gexM": 0.03,
@@ -37,7 +37,7 @@
   },
   {
    "strike": 125.0,
-   "gexM": -0.06,
+   "gexM": -0.05,
    "callOI": 5204,
    "putOI": 8533
   },
@@ -54,16 +54,16 @@
    "putOI": 1537
   },
   {
-   "strike": 130.0,
-   "gexM": 0.01,
-   "callOI": 2477,
-   "putOI": 13858
-  },
-  {
    "strike": 131.0,
    "gexM": 0.01,
    "callOI": 2191,
    "putOI": 1412
+  },
+  {
+   "strike": 130.0,
+   "gexM": 0.01,
+   "callOI": 2477,
+   "putOI": 13858
   },
   {
    "strike": 132.0,
@@ -164,13 +164,13 @@
   },
   {
    "strike": 125.0,
-   "gexM": -0.06,
+   "gexM": -0.05,
    "callOI": 5204,
    "putOI": 8533
   },
   {
    "strike": 126.0,
-   "gexM": -0.01,
+   "gexM": -0.0,
    "callOI": 385,
    "putOI": 6360
   },
