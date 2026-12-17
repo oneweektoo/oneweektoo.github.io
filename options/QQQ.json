@@ -1,8 +1,8 @@
 {
  "symbol": "QQQ",
  "source": "Yahoo Finance (OI 전일 기준, 감마는 IV로 계산)",
- "fetchedAt": "2026-12-17T18:01:58Z",
- "spot": 664.52,
+ "fetchedAt": "2026-12-17T19:45:31Z",
+ "spot": 665.11,
  "expirations": [
   "2026-12-17",
   "2026-12-18",
@@ -17,67 +17,67 @@
   "2027-01-29"
  ],
  "unit": "GEX = $M per 1% move; dealers long calls / short puts (call +, put −)",
- "netGammaM": 3091.0,
+ "netGammaM": 3513.54,
  "regime": "positive",
- "flip": 656.57,
+ "flip": 658.68,
  "callWall": {
   "strike": 670.0,
-  "gexM": 794.27,
+  "gexM": 963.28,
   "callOI": 113248
  },
  "putWall": {
-  "strike": 630.0,
-  "gexM": -217.85,
-  "putOI": 149425
+  "strike": 650.0,
+  "gexM": -296.02,
+  "putOI": 133393
  },
  "nodes": [
   {
+   "strike": 665.0,
+   "gexM": 1334.37,
+   "callOI": 70284,
+   "putOI": 53049
+  },
+  {
    "strike": 670.0,
-   "gexM": 794.27,
+   "gexM": 963.28,
    "callOI": 113248,
    "putOI": 35266
   },
   {
    "strike": 680.0,
-   "gexM": 620.7,
+   "gexM": 525.63,
    "callOI": 200414,
    "putOI": 59034
   },
   {
-   "strike": 665.0,
-   "gexM": 509.14,
-   "callOI": 70284,
-   "putOI": 53049
+   "strike": 660.0,
+   "gexM": 302.34,
+   "callOI": 101721,
+   "putOI": 78494
+  },
+  {
+   "strike": 650.0,
+   "gexM": -296.02,
+   "callOI": 120472,
+   "putOI": 133393
   },
   {
    "strike": 675.0,
-   "gexM": 256.26,
+   "gexM": 256.04,
    "callOI": 63906,
    "putOI": 30633
   },
   {
    "strike": 630.0,
-   "gexM": -217.85,
+   "gexM": -212.1,
    "callOI": 29766,
    "putOI": 149425
   },
   {
    "strike": 640.0,
-   "gexM": -170.99,
+   "gexM": -179.74,
    "callOI": 62393,
    "putOI": 120533
-  },
-  {
-   "strike": 685.0,
-   "gexM": 158.13,
-   "callOI": 58746,
-   "putOI": 9844
-  },
-  {
-   "strike": 625.0,
-   "gexM": -157.57,
-   "callOI": 8500,
-   "putOI": 105205
   }
  ],
  "maxPain": [
@@ -89,7 +89,7 @@
   {
    "expiration": "2026-12-18",
    "strike": 650.0,
-   "oi": 3850873
+   "oi": 3850792
   },
   {
    "expiration": "2026-12-21",
@@ -97,89 +97,89 @@
    "oi": 125510
   }
  ],
- "pcRatio15": 0.86,
+ "pcRatio15": 0.85,
  "byStrike": [
   {
    "strike": 599.78,
-   "gexM": 0.56,
+   "gexM": 0.44,
    "callOI": 1424,
    "putOI": 5294
   },
   {
    "strike": 600.0,
-   "gexM": -123.97,
+   "gexM": -121.24,
    "callOI": 18952,
    "putOI": 174480
   },
   {
    "strike": 601.0,
-   "gexM": -0.26,
+   "gexM": -0.25,
    "callOI": 3,
    "putOI": 247
   },
   {
    "strike": 602.0,
-   "gexM": -0.81,
+   "gexM": -0.79,
    "callOI": 0,
    "putOI": 666
   },
   {
    "strike": 603.0,
-   "gexM": -0.15,
+   "gexM": -0.13,
    "callOI": 94,
    "putOI": 348
   },
   {
    "strike": 604.0,
-   "gexM": -0.32,
+   "gexM": -0.3,
    "callOI": 6,
    "putOI": 292
   },
   {
    "strike": 604.78,
-   "gexM": 0.32,
+   "gexM": 0.25,
    "callOI": 752,
    "putOI": 2643
   },
   {
    "strike": 605.0,
-   "gexM": -40.26,
+   "gexM": -40.14,
    "callOI": 8019,
    "putOI": 69360
   },
   {
    "strike": 606.0,
-   "gexM": -0.38,
+   "gexM": -0.37,
    "callOI": 23,
    "putOI": 375
   },
   {
    "strike": 607.0,
-   "gexM": -0.21,
+   "gexM": -0.19,
    "callOI": 84,
    "putOI": 338
   },
   {
    "strike": 608.0,
-   "gexM": -0.14,
+   "gexM": -0.12,
    "callOI": 97,
    "putOI": 275
   },
   {
    "strike": 609.0,
-   "gexM": -0.17,
+   "gexM": -0.16,
    "callOI": 43,
    "putOI": 193
   },
   {
    "strike": 609.78,
-   "gexM": 0.38,
+   "gexM": 0.34,
    "callOI": 897,
    "putOI": 2837
   },
   {
    "strike": 610.0,
-   "gexM": -112.12,
+   "gexM": -110.53,
    "callOI": 16370,
    "putOI": 143639
   },
@@ -191,13 +191,13 @@
   },
   {
    "strike": 612.0,
-   "gexM": -0.45,
+   "gexM": -0.44,
    "callOI": 42,
    "putOI": 393
   },
   {
    "strike": 613.0,
-   "gexM": -0.52,
+   "gexM": -0.51,
    "callOI": 12,
    "putOI": 354
   },
@@ -209,699 +209,705 @@
   },
   {
    "strike": 615.0,
-   "gexM": -62.81,
+   "gexM": -63.26,
    "callOI": 11342,
    "putOI": 67403
   },
   {
    "strike": 616.0,
-   "gexM": -0.8,
+   "gexM": -0.71,
    "callOI": 122,
    "putOI": 2457
   },
   {
    "strike": 617.0,
-   "gexM": -1.09,
+   "gexM": -0.8,
    "callOI": 198,
    "putOI": 4707
   },
   {
    "strike": 618.0,
-   "gexM": -1.11,
+   "gexM": -1.18,
    "callOI": 942,
    "putOI": 5187
   },
   {
    "strike": 619.0,
-   "gexM": -0.56,
+   "gexM": -0.54,
    "callOI": 317,
    "putOI": 2274
   },
   {
    "strike": 620.0,
-   "gexM": -156.06,
+   "gexM": -149.12,
    "callOI": 25452,
    "putOI": 141010
   },
   {
    "strike": 621.0,
-   "gexM": -1.61,
+   "gexM": -1.3,
    "callOI": 317,
    "putOI": 4031
   },
   {
    "strike": 622.0,
-   "gexM": -1.02,
+   "gexM": -0.8,
    "callOI": 302,
    "putOI": 2582
   },
   {
    "strike": 623.0,
-   "gexM": -2.23,
+   "gexM": -2.02,
    "callOI": 510,
    "putOI": 3948
   },
   {
    "strike": 624.0,
-   "gexM": -15.43,
+   "gexM": -15.22,
    "callOI": 582,
    "putOI": 8318
   },
   {
    "strike": 625.0,
-   "gexM": -157.57,
+   "gexM": -156.03,
    "callOI": 8500,
    "putOI": 105205
   },
   {
    "strike": 626.0,
-   "gexM": 0.17,
+   "gexM": -0.13,
    "callOI": 1418,
    "putOI": 4771
   },
   {
    "strike": 627.0,
-   "gexM": -2.25,
+   "gexM": -2.44,
    "callOI": 1640,
    "putOI": 4718
   },
   {
    "strike": 628.0,
-   "gexM": -3.15,
+   "gexM": -2.93,
    "callOI": 1064,
    "putOI": 6700
   },
   {
    "strike": 629.0,
-   "gexM": -2.52,
+   "gexM": -2.11,
    "callOI": 1394,
    "putOI": 5287
   },
   {
    "strike": 630.0,
-   "gexM": -217.85,
+   "gexM": -212.1,
    "callOI": 29766,
    "putOI": 149425
   },
   {
    "strike": 631.0,
-   "gexM": -2.82,
+   "gexM": -3.04,
    "callOI": 2577,
    "putOI": 5383
   },
   {
    "strike": 632.0,
-   "gexM": -1.49,
+   "gexM": -1.33,
    "callOI": 4124,
    "putOI": 5895
   },
   {
    "strike": 633.0,
-   "gexM": -3.04,
+   "gexM": -6.98,
    "callOI": 6331,
    "putOI": 7957
   },
   {
    "strike": 634.0,
-   "gexM": -14.12,
+   "gexM": -12.5,
    "callOI": 6487,
    "putOI": 20014
   },
   {
    "strike": 635.0,
-   "gexM": -134.82,
+   "gexM": -131.85,
    "callOI": 17302,
    "putOI": 87878
   },
   {
    "strike": 636.0,
-   "gexM": -2.34,
+   "gexM": -6.72,
    "callOI": 10654,
    "putOI": 9925
   },
   {
    "strike": 637.0,
-   "gexM": 1.18,
+   "gexM": -2.74,
    "callOI": 4253,
    "putOI": 5335
   },
   {
    "strike": 638.0,
-   "gexM": -1.21,
+   "gexM": -4.88,
    "callOI": 6257,
    "putOI": 6919
   },
   {
    "strike": 639.0,
-   "gexM": -2.5,
+   "gexM": -4.84,
    "callOI": 3195,
    "putOI": 4549
   },
   {
    "strike": 640.0,
-   "gexM": -170.99,
+   "gexM": -179.74,
    "callOI": 62393,
    "putOI": 120533
   },
   {
    "strike": 641.0,
-   "gexM": -0.33,
+   "gexM": -4.49,
    "callOI": 5337,
    "putOI": 4990
   },
   {
    "strike": 642.0,
-   "gexM": -0.1,
+   "gexM": -4.16,
    "callOI": 7060,
    "putOI": 4638
   },
   {
    "strike": 643.0,
-   "gexM": 4.46,
+   "gexM": -4.01,
    "callOI": 6364,
    "putOI": 2716
   },
   {
    "strike": 644.0,
-   "gexM": 2.83,
+   "gexM": -0.41,
    "callOI": 3890,
    "putOI": 2783
   },
   {
    "strike": 645.0,
-   "gexM": -77.1,
+   "gexM": -121.4,
    "callOI": 42899,
    "putOI": 62560
   },
   {
    "strike": 646.0,
-   "gexM": 5.61,
+   "gexM": -17.19,
    "callOI": 15146,
    "putOI": 7856
   },
   {
    "strike": 647.0,
-   "gexM": 9.73,
+   "gexM": 3.68,
    "callOI": 6087,
    "putOI": 2755
   },
   {
    "strike": 648.0,
-   "gexM": 10.36,
+   "gexM": 0.02,
    "callOI": 7448,
    "putOI": 2387
   },
   {
    "strike": 649.0,
-   "gexM": 4.97,
+   "gexM": 0.13,
    "callOI": 3269,
    "putOI": 2092
   },
   {
    "strike": 650.0,
-   "gexM": -52.77,
+   "gexM": -296.02,
    "callOI": 120472,
    "putOI": 133393
   },
   {
    "strike": 651.0,
-   "gexM": 34.37,
+   "gexM": -1.7,
    "callOI": 7486,
    "putOI": 2369
   },
   {
    "strike": 652.0,
-   "gexM": 13.76,
+   "gexM": -3.79,
    "callOI": 7489,
    "putOI": 3791
   },
   {
    "strike": 653.0,
-   "gexM": 15.78,
+   "gexM": -0.41,
    "callOI": 8403,
    "putOI": 2414
   },
   {
    "strike": 654.0,
-   "gexM": -0.79,
+   "gexM": -5.47,
    "callOI": 5651,
    "putOI": 3202
   },
   {
    "strike": 655.0,
-   "gexM": -110.33,
+   "gexM": -161.0,
    "callOI": 52755,
    "putOI": 58570
   },
   {
    "strike": 656.0,
-   "gexM": 22.6,
+   "gexM": 19.8,
    "callOI": 5821,
    "putOI": 1986
   },
   {
    "strike": 657.0,
-   "gexM": 43.84,
+   "gexM": 43.26,
    "callOI": 14288,
    "putOI": 3544
   },
   {
    "strike": 658.0,
-   "gexM": 16.53,
+   "gexM": 21.02,
    "callOI": 9635,
    "putOI": 4438
   },
   {
    "strike": 659.0,
-   "gexM": 53.62,
+   "gexM": 61.09,
    "callOI": 12624,
    "putOI": 2288
   },
   {
    "strike": 660.0,
-   "gexM": 144.7,
+   "gexM": 302.34,
    "callOI": 101721,
    "putOI": 78494
   },
   {
    "strike": 661.0,
-   "gexM": 88.59,
+   "gexM": 104.11,
    "callOI": 11740,
    "putOI": 2391
   },
   {
    "strike": 662.0,
-   "gexM": 64.37,
+   "gexM": 56.86,
    "callOI": 8585,
    "putOI": 1913
   },
   {
    "strike": 663.0,
-   "gexM": 111.57,
+   "gexM": 45.93,
    "callOI": 5058,
    "putOI": 1259
   },
   {
    "strike": 664.0,
-   "gexM": 105.02,
+   "gexM": 25.97,
    "callOI": 3847,
    "putOI": 1696
   },
   {
    "strike": 665.0,
-   "gexM": 509.14,
+   "gexM": 1334.37,
    "callOI": 70284,
    "putOI": 53049
   },
   {
    "strike": 666.0,
-   "gexM": 86.69,
+   "gexM": 106.93,
    "callOI": 5091,
    "putOI": 1351
   },
   {
    "strike": 667.0,
-   "gexM": 88.42,
+   "gexM": 94.56,
    "callOI": 6541,
    "putOI": 1779
   },
   {
    "strike": 668.0,
-   "gexM": 54.81,
+   "gexM": 58.53,
    "callOI": 6097,
    "putOI": 803
   },
   {
    "strike": 669.0,
-   "gexM": 75.27,
+   "gexM": 93.5,
    "callOI": 8473,
    "putOI": 1938
   },
   {
    "strike": 670.0,
-   "gexM": 794.27,
+   "gexM": 963.28,
    "callOI": 113248,
    "putOI": 35266
   },
   {
    "strike": 671.0,
-   "gexM": 39.81,
+   "gexM": 46.06,
    "callOI": 4906,
    "putOI": 1006
   },
   {
    "strike": 672.0,
-   "gexM": 47.97,
+   "gexM": 53.68,
    "callOI": 5669,
    "putOI": 900
   },
   {
    "strike": 673.0,
-   "gexM": 42.82,
+   "gexM": 45.99,
    "callOI": 5174,
    "putOI": 491
   },
   {
    "strike": 674.0,
-   "gexM": 34.13,
+   "gexM": 35.41,
    "callOI": 4318,
    "putOI": 910
   },
   {
    "strike": 675.0,
-   "gexM": 256.26,
+   "gexM": 256.04,
    "callOI": 63906,
    "putOI": 30633
   },
   {
    "strike": 676.0,
-   "gexM": 27.41,
+   "gexM": 26.93,
    "callOI": 4165,
    "putOI": 360
   },
   {
    "strike": 677.0,
-   "gexM": 86.54,
+   "gexM": 79.36,
    "callOI": 12694,
    "putOI": 508
   },
   {
    "strike": 678.0,
-   "gexM": 64.75,
+   "gexM": 55.57,
    "callOI": 11203,
    "putOI": 828
   },
   {
    "strike": 679.0,
-   "gexM": 53.81,
+   "gexM": 45.46,
    "callOI": 11113,
    "putOI": 486
   },
   {
    "strike": 680.0,
-   "gexM": 620.7,
+   "gexM": 525.63,
    "callOI": 200414,
    "putOI": 59034
   },
   {
    "strike": 681.0,
-   "gexM": 65.53,
+   "gexM": 65.1,
    "callOI": 15140,
    "putOI": 1574
   },
   {
    "strike": 682.0,
-   "gexM": 33.22,
+   "gexM": 31.91,
    "callOI": 10411,
    "putOI": 547
   },
   {
    "strike": 683.0,
-   "gexM": 16.75,
+   "gexM": 12.88,
    "callOI": 6667,
    "putOI": 382
   },
   {
    "strike": 684.0,
-   "gexM": 13.34,
+   "gexM": 11.96,
    "callOI": 4812,
    "putOI": 685
   },
   {
    "strike": 685.0,
-   "gexM": 158.13,
+   "gexM": 153.41,
    "callOI": 58746,
    "putOI": 9844
   },
   {
    "strike": 686.0,
-   "gexM": 29.87,
+   "gexM": 26.45,
    "callOI": 13644,
    "putOI": 517
   },
   {
    "strike": 687.0,
-   "gexM": 23.71,
+   "gexM": 23.61,
    "callOI": 8995,
    "putOI": 355
   },
   {
    "strike": 688.0,
-   "gexM": 9.2,
+   "gexM": 8.26,
    "callOI": 5018,
    "putOI": 296
   },
   {
    "strike": 689.0,
-   "gexM": 2.19,
+   "gexM": 1.6,
    "callOI": 3822,
    "putOI": 1256
   },
   {
    "strike": 690.0,
-   "gexM": 143.76,
+   "gexM": 134.34,
    "callOI": 104442,
    "putOI": 21556
   },
   {
    "strike": 691.0,
-   "gexM": 50.87,
+   "gexM": 50.93,
    "callOI": 16878,
    "putOI": 414
   },
   {
    "strike": 692.0,
-   "gexM": 14.19,
+   "gexM": 12.09,
    "callOI": 13564,
    "putOI": 325
   },
   {
    "strike": 693.0,
-   "gexM": 19.53,
+   "gexM": 19.32,
    "callOI": 8161,
    "putOI": 218
   },
   {
    "strike": 694.0,
-   "gexM": 10.81,
+   "gexM": 9.93,
    "callOI": 9584,
    "putOI": 553
   },
   {
    "strike": 695.0,
-   "gexM": 119.48,
+   "gexM": 120.89,
    "callOI": 77044,
    "putOI": 14323
   },
   {
    "strike": 696.0,
-   "gexM": 7.58,
+   "gexM": 6.5,
    "callOI": 10933,
    "putOI": 464
   },
   {
    "strike": 697.0,
-   "gexM": 7.83,
+   "gexM": 7.54,
    "callOI": 4822,
    "putOI": 890
   },
   {
    "strike": 698.0,
-   "gexM": 3.83,
+   "gexM": 3.24,
    "callOI": 7631,
    "putOI": 991
   },
   {
    "strike": 699.0,
-   "gexM": 4.18,
+   "gexM": 4.05,
    "callOI": 7868,
    "putOI": 452
   },
   {
    "strike": 700.0,
-   "gexM": 149.22,
+   "gexM": 146.52,
    "callOI": 206636,
    "putOI": 54926
   },
   {
    "strike": 701.0,
-   "gexM": 4.07,
+   "gexM": 3.87,
    "callOI": 3813,
    "putOI": 380
   },
   {
    "strike": 702.0,
-   "gexM": 1.7,
+   "gexM": 1.57,
    "callOI": 3562,
    "putOI": 522
   },
   {
    "strike": 703.0,
-   "gexM": 2.36,
+   "gexM": 2.19,
    "callOI": 4449,
    "putOI": 487
   },
   {
    "strike": 704.0,
-   "gexM": 2.39,
+   "gexM": 2.26,
    "callOI": 2902,
    "putOI": 141
   },
   {
    "strike": 705.0,
-   "gexM": 46.03,
+   "gexM": 45.2,
    "callOI": 48907,
    "putOI": 6315
   },
   {
    "strike": 706.0,
-   "gexM": 0.81,
+   "gexM": 0.69,
    "callOI": 3888,
    "putOI": 971
   },
   {
    "strike": 707.0,
-   "gexM": -0.92,
+   "gexM": -1.01,
    "callOI": 2392,
    "putOI": 1236
   },
   {
    "strike": 708.0,
-   "gexM": 1.81,
+   "gexM": 1.72,
    "callOI": 2765,
    "putOI": 312
   },
   {
    "strike": 709.0,
-   "gexM": 1.46,
+   "gexM": 1.32,
    "callOI": 3211,
    "putOI": 374
   },
   {
    "strike": 710.0,
-   "gexM": 41.69,
+   "gexM": 37.12,
    "callOI": 116298,
    "putOI": 26134
   },
   {
    "strike": 711.0,
-   "gexM": 1.07,
+   "gexM": 0.99,
    "callOI": 2647,
    "putOI": 178
   },
   {
    "strike": 712.0,
-   "gexM": 1.11,
+   "gexM": 1.06,
    "callOI": 11212,
    "putOI": 209
   },
   {
    "strike": 713.0,
-   "gexM": 1.13,
+   "gexM": 1.05,
    "callOI": 3085,
    "putOI": 221
   },
   {
    "strike": 714.0,
-   "gexM": 1.45,
+   "gexM": 1.39,
    "callOI": 2681,
    "putOI": 148
   },
   {
    "strike": 715.0,
-   "gexM": 32.56,
+   "gexM": 21.55,
    "callOI": 140385,
    "putOI": 48618
   },
   {
    "strike": 716.0,
-   "gexM": 1.05,
+   "gexM": 1.0,
    "callOI": 4775,
    "putOI": 215
   },
   {
    "strike": 717.0,
-   "gexM": 0.79,
+   "gexM": 0.73,
    "callOI": 5471,
    "putOI": 185
   },
   {
    "strike": 718.0,
-   "gexM": 0.2,
+   "gexM": 0.11,
    "callOI": 5997,
    "putOI": 518
   },
   {
    "strike": 719.0,
-   "gexM": 0.33,
+   "gexM": 0.25,
    "callOI": 5292,
    "putOI": 157
   },
   {
    "strike": 720.0,
-   "gexM": 29.53,
+   "gexM": 24.31,
    "callOI": 133725,
    "putOI": 18677
   },
   {
    "strike": 721.0,
-   "gexM": 0.78,
+   "gexM": 0.71,
    "callOI": 3409,
    "putOI": 197
   },
   {
    "strike": 722.0,
-   "gexM": 0.34,
+   "gexM": 0.25,
    "callOI": 6510,
    "putOI": 148
   },
   {
    "strike": 723.0,
-   "gexM": 0.63,
+   "gexM": 0.59,
    "callOI": 3426,
    "putOI": 61
   },
   {
    "strike": 724.0,
-   "gexM": 0.38,
+   "gexM": 0.35,
    "callOI": 1583,
    "putOI": 66
   },
   {
    "strike": 725.0,
-   "gexM": 40.91,
+   "gexM": 37.67,
    "callOI": 96900,
    "putOI": 16452
   },
   {
    "strike": 726.0,
-   "gexM": 0.97,
+   "gexM": 0.93,
    "callOI": 4806,
    "putOI": 33
   },
   {
    "strike": 727.0,
-   "gexM": 0.18,
+   "gexM": 0.17,
    "callOI": 3052,
    "putOI": 58
   },
   {
    "strike": 728.0,
-   "gexM": 0.35,
+   "gexM": 0.34,
    "callOI": 4166,
    "putOI": 51
   },
   {
    "strike": 729.0,
-   "gexM": 0.41,
+   "gexM": 0.38,
    "callOI": 1608,
    "putOI": 119
   },
   {
    "strike": 730.0,
-   "gexM": 17.72,
+   "gexM": 15.94,
    "callOI": 62538,
    "putOI": 9699
+  },
+  {
+   "strike": 731.0,
+   "gexM": 0.68,
+   "callOI": 2668,
+   "putOI": 31
   }
  ]
 }
